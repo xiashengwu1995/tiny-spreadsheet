@@ -26,14 +26,14 @@ const N=v=>{if(typeof v!=='string')return v===null?0:typeof v==='number'?v:isErr
 const NT=n=>''+Number(n.toPrecision(15));
 const T=v=>typeof v==='string'?v:v===null?'':isErr(v)?v:typeof v==='boolean'?(v?'TRUE':'FALSE'):NT(v);
 const B=v=>{if(typeof v!=='string')return typeof v==='boolean'?v:isErr(v)?v:v===null?false:v!==0;return{TRUE:true,FALSE:false}[v.toUpperCase()]??err(1)};
-const rk=v=>typeof v==='number'?0:typeof v==='string'?1:2;
+const rk=v=>({number:0,string:1}[typeof v]??2);
 const bl=(v,t)=>v===null?(typeof t==='number'?0:typeof t==='string'?'':false):v;
 const ord=(a,b)=>{a=bl(a,b);b=bl(b,a);const x=rk(a),y=rk(b);if(x!==y)return x<y?-1:1;if(x===1){a=a.toLowerCase();b=b.toLowerCase()}return a<b?-1:a>b?1:0};
 const rc=n=>n[0]==='R'?n:n[0]==='r'?['R',n[1],n[2],n[1],n[2]]:null;
 const co=q=>{const o=[];for(let r=q[2];r<=q[4];r++)for(let c=q[1];c<=q[3];c++)o.push(g(c,r));return o};
 const wn=a=>{const v=N(ev(a));return isErr(v)?v:Math.trunc(v)};
 const ns=a=>{const o=[];for(const x of a){const q=rc(x);if(q){for(const v of co(q)){if(isErr(v))return v;if(typeof v==='number')o.push(v)}}else{const v=N(ev(x));if(isErr(v))return v;o.push(v)}}return o};
-const lk=(v,l,t)=>{let f=-1;for(let k=0;k<l.length;k++){const x=l[k];if(x===null||isErr(x)||isErr(v)||rk(x)!==rk(v))continue;const o=ord(x,v);if(t===0){if(o===0)return k}else if(t===1?o<=0:o>=0)f=k;else break}return f};
+const lk=(v,l,t)=>{let f=-1;const y=rk(v);for(let k=0;k<l.length;k++){const x=l[k];if(x===null||isErr(x)||isErr(v)||rk(x)!==y)continue;const o=ord(x,v);if(t===0){if(o===0)return k}else if(t===1?o<=0:o>=0)f=k;else break}return f};
 const mx=(a,h)=>{const x=ns(a);if(isErr(x))return x;let m=x.length?x[0]:0;for(const v of x)if(h?v>m:v<m)m=v;return m};
 const vw=a=>{const v=ev(a[0]);if(isErr(v))return v;if(v===null)return err(4);const q=rc(a[1]);if(!q)return err(1);return[v,q]};
 const C=['=','<>','<','>','<=','>='];
